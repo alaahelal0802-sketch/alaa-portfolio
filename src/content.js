@@ -57,11 +57,24 @@ export const sections = [
   {
     id: 'ai-videos',
     title: 'AI Videos',
-    text: 'AI-generated scenes, characters and voice-over.',
+    text: 'AI-made talking heads and 3D motion ads.',
     format: 'vertical',
     showTitles: false,
-    limit: 8,
-    playlists: [], // حط ID قايمة الـ AI هنا لما تعملها
+    limit: 6,
+    // القسم ده متقسم لجزئين، كل جزء ليه قايمة على يوتيوب
+    groups: [
+      {
+        title: 'AI Talking Head Videos',
+        showTitles: false,
+        playlists: ['PLASYYwpnsN_Q'], // Ai talking Head Videos
+      },
+      {
+        title: 'AI 3D Motion Graphics',
+        showTitles: false,
+        playlists: ['PLAduxqfQ8kN4'], // Ai 3D Motion Graphics
+      },
+    ],
+    playlists: [],
     emptyText: 'New AI videos are coming soon.',
   },
 ]
@@ -96,6 +109,13 @@ export const titles = {
   vYQjP9hFgnw: 'Lahset Mokh',
   '1hVTpXPEDzc': 'Ja3aN',
   fwcF3W9cgkk: 'MediWeb',
+  // AI 3D Motion Graphics
+  WqObP1CrwLE: 'Turn Your App Into a Story',
+  '51Czo0FNZ30': "Your Brand's Video Factory",
+  '3byVMjeuxTc': 'One Product, Different Ad Creatives',
+  d9nPkW8C4zM: 'Make Your Brand Launch Move',
+  ZyjzswUvEMg: 'Your Service Needs a Better Explanation',
+  '1eAxJEflKZA': 'Turn Your Product Photos Into Motion Ads',
 }
 
 // كلمة صغيرة تحت كل فيديو (اختياري)

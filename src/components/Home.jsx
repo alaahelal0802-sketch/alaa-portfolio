@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { site, sections } from '../content.js'
 import { EASE, reveal, stagger } from '../lib/motion.js'
@@ -182,8 +182,71 @@ function WorkIntro() {
   )
 }
 
+function SectionHeader({ section, index, count }) {
+  return (
+    <motion.div {...reveal} className="mb-9 flex items-end justify-between gap-6 border-b border-line pb-6">
+      <div>
+        <div className="font-display text-xl font-extrabold text-lemon">{String(index + 1).padStart(2, '0')}</div>
+        <h3 className="mt-2 font-display font-extrabold leading-none tracking-[-0.035em]" style={{ fontSize: 'clamp(36px, 4.6vw, 56px)' }}>{section.title}</h3>
+        <p className="mt-3 text-mist">{section.text}</p>
+      </div>
+      {count > 0 && <span className="hidden shrink-0 text-sm text-mist sm:block">{count} videos</span>}
+    </motion.div>
+  )
+}
+
+// A section split into sub-groups (e.g. AI Videos → Talking Heads / 3D Motion Graphics)
+function GroupedSection({ section, index }) {
+  const groups = useMemo(() => section.groups.map((g) => ({ ...section, ...g, groups: undefined })), [section])
+  return (
+    <section id={section.id} className="scroll-mt-6 pt-24 md:pt-28">
+      <div className="wrap">
+        <SectionHeader section={section} index={index} count={0} />
+        <div className="flex flex-col gap-14">
+          {groups.map((g) => (
+            <GroupBlock key={g.title} group={g} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function GroupBlock({ group }) {
+  const videos = useSectionVideos(group)
+  if (!videos.length) return null
+  return (
+    <div>
+      <motion.div {...reveal} className="mb-6 flex items-baseline justify-between gap-4">
+        <h4 className="flex items-center gap-3 font-display text-2xl font-extrabold tracking-[-0.02em] md:text-3xl">
+          <span className="h-2.5 w-2.5 rounded-full bg-purple" />
+          {group.title}
+        </h4>
+        <span className="shrink-0 text-sm text-mist">{videos.length} videos</span>
+      </motion.div>
+      <VideoGrid section={group} videos={videos} />
+    </div>
+  )
+}
+
 function WorkSection({ section, index }) {
+  if (section.groups?.length) return <GroupedSection section={section} index={index} />
+  return <PlainSection section={section} index={index} />
+}
+
+function PlainSection({ section, index }) {
   const videos = useSectionVideos(section)
+  return (
+    <section id={section.id} className="scroll-mt-6 pt-24 md:pt-28">
+      <div className="wrap">
+        <SectionHeader section={section} index={index} count={videos.length} />
+        <VideoGrid section={section} videos={videos} />
+      </div>
+    </section>
+  )
+}
+
+function VideoGrid({ section, videos }) {
   const [showAll, setShowAll] = useState(false)
   const vertical = section.format === 'vertical'
   const shown = showAll ? videos : videos.slice(0, section.limit)
@@ -195,17 +258,7 @@ function WorkSection({ section, index }) {
       : 'grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3'
 
   return (
-    <section id={section.id} className="scroll-mt-6 pt-24 md:pt-28">
-      <div className="wrap">
-        <motion.div {...reveal} className="mb-9 flex items-end justify-between gap-6 border-b border-line pb-6">
-          <div>
-            <div className="font-display text-xl font-extrabold text-lemon">{String(index + 1).padStart(2, '0')}</div>
-            <h3 className="mt-2 font-display font-extrabold leading-none tracking-[-0.035em]" style={{ fontSize: 'clamp(36px, 4.6vw, 56px)' }}>{section.title}</h3>
-            <p className="mt-3 text-mist">{section.text}</p>
-          </div>
-          {videos.length > 0 && <span className="hidden shrink-0 text-sm text-mist sm:block">{videos.length} videos</span>}
-        </motion.div>
-
+    <>
         {videos.length === 0 ? (
           <motion.div {...reveal} className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-line2 bg-panel/40 p-10 text-center">
             <span className="h-2.5 w-2.5 rounded-full bg-lemon" />
@@ -230,8 +283,7 @@ function WorkSection({ section, index }) {
             </button>
           </div>
         )}
-      </div>
-    </section>
+    </>
   )
 }
 
