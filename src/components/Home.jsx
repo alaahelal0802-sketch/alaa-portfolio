@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { site, sections } from '../content.js'
 import { EASE, reveal, stagger } from '../lib/motion.js'
-import { thumb, useSectionVideos } from '../lib/videos.js'
-import { PlayIcon, usePlayer, VideoCard } from './Video.jsx'
+import { useSectionVideos } from '../lib/videos.js'
+import { VideoCard } from './Video.jsx'
+import ReelStrip from './ReelStrip.jsx'
 
 function Hero() {
   const h = site.hero
@@ -78,82 +79,6 @@ function Hero() {
             <div className="absolute -left-[5px] top-0 h-3 w-3 rounded-sm bg-lemon" />
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Showreel() {
-  const open = usePlayer()
-  const r = site.showreel
-  const [playing, setPlaying] = useState(false)
-  const frameRef = useRef(null)
-
-  // Show the video only once YouTube says it is really playing.
-  // Until then the thumbnail stays on top, so YouTube's play button and loading spinner never show.
-  useEffect(() => {
-    setPlaying(false)
-    const onMsg = (e) => {
-      if (!String(e.origin).includes('youtube')) return
-      let d = e.data
-      try { if (typeof d === 'string') d = JSON.parse(d) } catch { return }
-      const state = d?.info?.playerState ?? (d?.event === 'onStateChange' ? d.info : undefined)
-      if (state === 1) setPlaying(true)
-    }
-    window.addEventListener('message', onMsg)
-    return () => window.removeEventListener('message', onMsg)
-  }, [r.videoId])
-
-  if (!r.videoId) return null
-  const bg =
-    `https://www.youtube-nocookie.com/embed/${r.videoId}?autoplay=1&mute=1&loop=1&playlist=${r.videoId}` +
-    '&controls=0&disablekb=1&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1' +
-    '&origin=' + encodeURIComponent(window.location.origin)
-  const listen = () => {
-    const w = frameRef.current?.contentWindow
-    if (!w) return
-    const send = (o) => w.postMessage(JSON.stringify(o), '*')
-    send({ event: 'listening', id: 'showreel' })
-    send({ event: 'command', func: 'addEventListener', args: ['onStateChange'] })
-  }
-  return (
-    <section className="pt-6 md:pt-10">
-      <div className="wrap">
-        <motion.button
-          {...reveal}
-          type="button"
-          onClick={() => open({ id: r.videoId, title: 'Showreel' })}
-          className="group relative block aspect-video w-full overflow-hidden rounded-3xl border border-line bg-panel text-left md:aspect-[16/8.2]"
-          aria-label="Watch the showreel"
-        >
-          <span className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <iframe
-              ref={frameRef}
-              src={bg}
-              title="Showreel preview"
-              tabIndex={-1}
-              allow="autoplay; encrypted-media"
-              onLoad={listen}
-              className="absolute left-1/2 top-1/2 w-full -translate-x-1/2 -translate-y-1/2 scale-[1.18]"
-              style={{ border: 0, aspectRatio: '16 / 9', height: 'auto' }}
-            />
-          </span>
-          <img
-            src={thumb(r.videoId)}
-            alt=""
-            className={'pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ' + (playing ? 'opacity-0' : 'opacity-100')}
-          />
-          <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
-          <span className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 md:inset-x-10 md:bottom-9">
-            <span>
-              <span className="eyebrow block">Showreel</span>
-              <span className="mt-2 block font-display font-extrabold tracking-[-0.03em]" style={{ fontSize: 'clamp(24px, 3.4vw, 44px)' }}>{r.title}</span>
-            </span>
-            <span className="flex shrink-0 items-center gap-2 rounded-full border border-white/25 bg-ink/50 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition duration-500 group-hover:border-lemon group-hover:text-lemon">
-              Full screen ↗
-            </span>
-          </span>
-        </motion.button>
       </div>
     </section>
   )
@@ -390,7 +315,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Showreel />
+      <ReelStrip />
       <WorkIntro />
       {sections.map((s, i) => <WorkSection key={s.id} section={s} index={i} />)}
       <Clients />

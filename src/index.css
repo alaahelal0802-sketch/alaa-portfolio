@@ -84,6 +84,16 @@
 .playhead {
   animation: scrub 16s linear infinite;
 }
+/* Best-work strip under the hero: endless right-to-left slide */
+.strip {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.strip-card {
+  height: clamp(340px, 58vh, 560px);
+  aspect-ratio: 9 / 16;
+}
+
 @keyframes scrub {
   from { left: 0; }
   to { left: 100%; }

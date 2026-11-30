@@ -79,6 +79,37 @@ export const sections = [
   },
 ]
 
+// ============================================================
+//  الشريط المتحرك اللي فوق (بدل الشوريل)
+//  كل كليب = ملف 6 ثواني في public/strip/<ID>.mp4 + صورة <ID>.jpg
+//  الـ ID هو ID الفيديو على يوتيوب، ولما حد يدوس على الكليب بيفتح الفيديو كامل بالصوت.
+//  speed: سرعة الحركة (بكسل في الثانية). لما الماوس يقف عليه بيسرع 3.5 مرة.
+//  الكليبات بتظهر ورا بعض بالترتيب ده من غير عناوين.
+// ============================================================
+export const reelStrip = {
+  speed: 55,
+  categories: [
+    {
+      label: 'AI-Powered',
+      title: 'Talking Head Videos',
+      clips: ['LiKd42yCPYI', 'ZOHkwFmI5gQ'],
+    },
+    {
+      label: 'AI-Powered',
+      title: '3D Motion Ads',
+      clips: ['WqObP1CrwLE', '51Czo0FNZ30', '3byVMjeuxTc', 'd9nPkW8C4zM', 'ZyjzswUvEMg', '1eAxJEflKZA'],
+    },
+    {
+      label: 'Video Editing',
+      title: 'Social Media Reels',
+      clips: [
+        'KGDWKiWQios', 'EFi-4nCIaQ0', 'OaPTzo9v4t8', 'gMPZngjh81M', 'qhqAHLdBtBg', 'SRTe4mpKMrc',
+        'Xu44cMKTJAg', 'gEQZpPDTP0M', 'y_U6sUdZpEw', 'hn7HqlCwQA0', '7PZfjTxrh9s', 'KVCu3p8dnJE',
+      ],
+    },
+  ],
+}
+
 // فيديوهات موجودة في القوايم بس مش عايزها تظهر في الموقع
 export const hiddenVideos = [
   'AWOY8uthlOo', // Showreel (بيظهر فوق لوحده)
