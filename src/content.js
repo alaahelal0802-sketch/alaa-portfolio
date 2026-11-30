@@ -25,36 +25,37 @@ export const sections = [
     text: 'AI-generated assets, edited, animated and finished by hand.',
     format: 'vertical',
     showTitles: false,
-    limit: 6,
-    // القسم ده متقسم لجزئين، كل جزء ليه قايمة على يوتيوب
+    limit: 12,
+    // القسم ده متقسم لجزئين، كل جزء ليه قايمة أو أكتر على يوتيوب
     groups: [
       {
         title: 'Talking Head Videos',
         showTitles: false,
-        playlists: ['PLASYYwpnsN_Q'], // Ai talking Head Videos
+        playlists: [
+          'PLASYYwpnsN_Q', // Ai talking Head Videos
+          'PLXI2naR6X-X8', // Appweba
+        ],
       },
       {
-        title: '3D Motion Ads',
+        title: 'Motion Ads',
         showTitles: false,
-        playlists: ['PLAduxqfQ8kN4'], // Ai 3D Motion Graphics
+        playlists: [
+          'PLAduxqfQ8kN4', // Ai 3D Motion Graphics
+          'PLGsBqB3JFZXM', // Yafta
+        ],
       },
     ],
     playlists: [],
     emptyText: 'New AI videos are coming soon.',
   },
   {
-    id: 'video-editing',
-    title: 'Video Editing',
-    text: 'Short-form reels for social media.',
+    id: 'real-estate',
+    title: 'Real Estate',
+    text: 'Land and property promos with maps, tracking and motion.',
     format: 'vertical',
     showTitles: false,
-    mix: true, // يخلط القوايم مع بعض عشان ما يبانش مين العميل
     limit: 12,
-    playlists: [
-      'PLGsBqB3JFZXM', // Yafta
-      'PLXI2naR6X-X8', // Appweba
-      'PLLcARe012Agc', // Real Estate Edit
-    ],
+    playlists: ['PLLcARe012Agc'], // Real Estate Edit
   },
   {
     id: 'motion-graphics',
@@ -96,12 +97,12 @@ export const reelStrip = {
     },
     {
       label: 'AI-Powered',
-      title: '3D Motion Ads',
+      title: 'Motion Ads',
       clips: ['WqObP1CrwLE', '51Czo0FNZ30', '3byVMjeuxTc', 'd9nPkW8C4zM', 'ZyjzswUvEMg', '1eAxJEflKZA'],
     },
     {
-      label: 'Video Editing',
-      title: 'Social Media Reels',
+      label: 'Clients',
+      title: 'Appweba, Yafta and Real Estate reels',
       clips: [
         'KGDWKiWQios', 'EFi-4nCIaQ0', 'OaPTzo9v4t8', 'gMPZngjh81M', 'qhqAHLdBtBg', 'SRTe4mpKMrc',
         'Xu44cMKTJAg', 'gEQZpPDTP0M', 'y_U6sUdZpEw', 'hn7HqlCwQA0', '7PZfjTxrh9s', 'KVCu3p8dnJE',
