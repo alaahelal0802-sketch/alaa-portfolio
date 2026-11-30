@@ -20,6 +20,29 @@ export const site = siteData
 
 export const sections = [
   {
+    id: 'ai-videos',
+    title: 'AI Videos',
+    text: 'AI-made talking heads and 3D motion ads.',
+    format: 'vertical',
+    showTitles: false,
+    limit: 6,
+    // القسم ده متقسم لجزئين، كل جزء ليه قايمة على يوتيوب
+    groups: [
+      {
+        title: 'AI Talking Head Videos',
+        showTitles: false,
+        playlists: ['PLASYYwpnsN_Q'], // Ai talking Head Videos
+      },
+      {
+        title: 'AI 3D Motion Graphics',
+        showTitles: false,
+        playlists: ['PLAduxqfQ8kN4'], // Ai 3D Motion Graphics
+      },
+    ],
+    playlists: [],
+    emptyText: 'New AI videos are coming soon.',
+  },
+  {
     id: 'video-editing',
     title: 'Video Editing',
     text: 'Short-form reels for social media.',
@@ -53,29 +76,6 @@ export const sections = [
     showTitles: true,
     limit: 6,
     playlists: ['PLSpWHOhGt600'], // Saas and Ui Animation
-  },
-  {
-    id: 'ai-videos',
-    title: 'AI Videos',
-    text: 'AI-made talking heads and 3D motion ads.',
-    format: 'vertical',
-    showTitles: false,
-    limit: 6,
-    // القسم ده متقسم لجزئين، كل جزء ليه قايمة على يوتيوب
-    groups: [
-      {
-        title: 'AI Talking Head Videos',
-        showTitles: false,
-        playlists: ['PLASYYwpnsN_Q'], // Ai talking Head Videos
-      },
-      {
-        title: 'AI 3D Motion Graphics',
-        showTitles: false,
-        playlists: ['PLAduxqfQ8kN4'], // Ai 3D Motion Graphics
-      },
-    ],
-    playlists: [],
-    emptyText: 'New AI videos are coming soon.',
   },
 ]
 
