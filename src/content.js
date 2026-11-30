@@ -21,20 +21,20 @@ export const site = siteData
 export const sections = [
   {
     id: 'ai-videos',
-    title: 'AI Videos',
-    text: 'AI-made talking heads and 3D motion ads.',
+    title: 'AI-Powered Production',
+    text: 'AI-generated assets, edited, animated and finished by hand.',
     format: 'vertical',
     showTitles: false,
     limit: 6,
     // القسم ده متقسم لجزئين، كل جزء ليه قايمة على يوتيوب
     groups: [
       {
-        title: 'AI Talking Head Videos',
+        title: 'Talking Head Videos',
         showTitles: false,
         playlists: ['PLASYYwpnsN_Q'], // Ai talking Head Videos
       },
       {
-        title: 'AI 3D Motion Graphics',
+        title: '3D Motion Ads',
         showTitles: false,
         playlists: ['PLAduxqfQ8kN4'], // Ai 3D Motion Graphics
       },
