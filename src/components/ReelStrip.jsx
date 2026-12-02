@@ -3,10 +3,10 @@ import { reelStrip, titles } from '../content.js'
 import { usePlayer } from './Video.jsx'
 
 // Endless strip of muted, auto-playing clips that slides from right to left.
-// All categories play back to back, then it loops forever.
+// Clips play back to back in the order set in content.js, then it loops forever.
 // Hover speeds it up (smoothly); clicking a clip opens the full YouTube video with sound.
 
-const clips = reelStrip.categories.flatMap((c) => c.clips)
+const clips = reelStrip.clips
 const HOVER_BOOST = 3.5 // how many times faster it moves while the mouse is on it
 
 export default function ReelStrip() {

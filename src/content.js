@@ -90,25 +90,21 @@ export const sections = [
 // ============================================================
 export const reelStrip = {
   speed: 55,
-  categories: [
-    {
-      label: 'AI-Powered',
-      title: 'Talking Head Videos',
-      clips: ['LiKd42yCPYI', 'ZOHkwFmI5gQ'],
-    },
-    {
-      label: 'AI-Powered',
-      title: 'Motion Ads',
-      clips: ['WqObP1CrwLE', '51Czo0FNZ30', '3byVMjeuxTc', 'd9nPkW8C4zM', 'ZyjzswUvEMg', '1eAxJEflKZA', 'CFX5OxztbZM', 'wDMqE-IIjCU'],
-    },
-    {
-      label: 'Clients',
-      title: 'Appweba, Yafta and Real Estate reels',
-      clips: [
-        'KGDWKiWQios', 'EFi-4nCIaQ0', 'OaPTzo9v4t8', 'gMPZngjh81M', 'qhqAHLdBtBg', 'SRTe4mpKMrc',
-        'Xu44cMKTJAg', 'gEQZpPDTP0M', 'y_U6sUdZpEw', 'hn7HqlCwQA0', '7PZfjTxrh9s', 'KVCu3p8dnJE',
-      ],
-    },
+  // الترتيب هنا هو ترتيب الكليبات في الشريط. الأغلبية لازم تبقى Talking Head.
+  // Talking Head (7) · Motion Ads (3 بس) · Real Estate (2)
+  clips: [
+    'LiKd42yCPYI', // Talking Head (AI)
+    'EFi-4nCIaQ0', // Talking Head (Appweba)
+    '3byVMjeuxTc', // Motion Ad (AI, AirPods)
+    'ZOHkwFmI5gQ', // Talking Head (AI)
+    'OaPTzo9v4t8', // Talking Head (Appweba)
+    'SRTe4mpKMrc', // Real Estate (Mahdia Land)
+    'gEQZpPDTP0M', // Talking Head (Appweba)
+    'CFX5OxztbZM', // Motion Ad (Saroo, Bean to Cup)
+    'hn7HqlCwQA0', // Talking Head (Appweba)
+    'qhqAHLdBtBg', // Talking Head (Appweba)
+    'KVCu3p8dnJE', // Real Estate (Land Tracking)
+    '1eAxJEflKZA', // Motion Ad (AI, product photos)
   ],
 }
 
