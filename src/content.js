@@ -41,6 +41,7 @@ export const sections = [
         showTitles: false,
         playlists: [
           'PLAduxqfQ8kN4', // Ai 3D Motion Graphics
+          'PLY_Se-8p81hc', // Reel Montage (Saroo)
           'PLGsBqB3JFZXM', // Yafta
         ],
       },
@@ -98,7 +99,7 @@ export const reelStrip = {
     {
       label: 'AI-Powered',
       title: 'Motion Ads',
-      clips: ['WqObP1CrwLE', '51Czo0FNZ30', '3byVMjeuxTc', 'd9nPkW8C4zM', 'ZyjzswUvEMg', '1eAxJEflKZA'],
+      clips: ['WqObP1CrwLE', '51Czo0FNZ30', '3byVMjeuxTc', 'd9nPkW8C4zM', 'ZyjzswUvEMg', '1eAxJEflKZA', 'CFX5OxztbZM', 'wDMqE-IIjCU'],
     },
     {
       label: 'Clients',
@@ -148,6 +149,9 @@ export const titles = {
   d9nPkW8C4zM: 'Make Your Brand Launch Move',
   ZyjzswUvEMg: 'Your Service Needs a Better Explanation',
   '1eAxJEflKZA': 'Turn Your Product Photos Into Motion Ads',
+  // Reel Montage
+  CFX5OxztbZM: 'Saroo: Bean to Cup',
+  'wDMqE-IIjCU': 'Saroo Coffee',
 }
 
 // كلمة صغيرة تحت كل فيديو (اختياري)
