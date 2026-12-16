@@ -145,6 +145,9 @@ export const titles = {
   d9nPkW8C4zM: 'Make Your Brand Launch Move',
   ZyjzswUvEMg: 'Your Service Needs a Better Explanation',
   '1eAxJEflKZA': 'Turn Your Product Photos Into Motion Ads',
+  // Real Estate
+  oMMqgNFmf90: 'Empty Land to Tower',
+  '74ELybJThg4': '4 Photos to Drone Video',
   // Reel Montage
   CFX5OxztbZM: 'Saroo: Bean to Cup',
   'wDMqE-IIjCU': 'Saroo Coffee',
