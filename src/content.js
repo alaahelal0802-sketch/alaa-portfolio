@@ -103,9 +103,10 @@ export const sections = [
 export const reelStrip = {
   speed: 55,
   // الترتيب هنا هو ترتيب الكليبات في الشريط. الأغلبية لازم تبقى Talking Head.
-  // Talking Head (7) · Motion Ads (3 بس) · Real Estate (2)
+  // Talking Head (7) · Medical (1) · Motion Ads (3 بس) · Real Estate (2)
   clips: [
     'LiKd42yCPYI', // Talking Head (AI)
+    'pDH1IZV-wAg', // Medical Video 03
     'EFi-4nCIaQ0', // Talking Head (Appweba)
     '3byVMjeuxTc', // Motion Ad (AI, AirPods)
     'ZOHkwFmI5gQ', // Talking Head (AI)
