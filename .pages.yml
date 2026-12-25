@@ -12,6 +12,7 @@ content:
       - { name: name, label: Your name, type: string }
       - { name: role, label: Your role, type: string }
       - { name: status, label: Status (top right), type: string }
+      - { name: medicalPlaylist, label: Medical Videos (YouTube playlist URL or ID), type: string, required: false }
       - name: hero
         label: Top of the page (Hero)
         type: object

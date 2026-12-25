@@ -18,6 +18,9 @@ export const site = siteData
 //  limit: كام فيديو يظهر في الأول قبل زرار "Show all"
 // ============================================================
 
+const medicalSource = site.medicalPlaylist?.trim() || ''
+const medicalId = medicalSource.match(/(?:^|[?&]list=)(PL[\w-]{8,62})(?:[&#]|$)/)?.[1]
+
 export const sections = [
   {
     id: 'ai-videos',
@@ -58,6 +61,15 @@ export const sections = [
     limit: 12,
     playlists: ['PLLcARe012Agc'], // Real Estate Edit
   },
+  ...(medicalId ? [{
+    id: 'medical-videos',
+    title: 'Medical Videos',
+    text: 'Video editing for doctors and healthcare professionals.',
+    format: 'vertical',
+    showTitles: false,
+    limit: 12,
+    playlists: [medicalId],
+  }] : []),
   {
     id: 'motion-graphics',
     title: 'Motion Graphics',
@@ -120,6 +132,9 @@ export const hiddenVideos = [
 
 // أسماء أنضف من أسامي يوتيوب. أي فيديو مش هنا هياخد اسمه من يوتيوب.
 export const titles = {
+  'pDH1IZV-wAg': 'Medical Video 03',
+  '5SYyzwHZaFs': 'Medical Video 02',
+  'PaP3lM9-u8A': 'Medical Video 01',
   KjwmQhobNWg: 'Tawreed X',
   VccaelewgHs: 'Coffeekies',
   WBiafT8Qeg8: 'Al Khaleejia Real Estate',
